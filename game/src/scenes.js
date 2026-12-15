@@ -99,7 +99,7 @@ function paintCove(ctx, alt) {
   ctx.moveTo(lx - 34, ly); ctx.lineTo(lx - 24, ly - 196); ctx.lineTo(lx + 24, ly - 196); ctx.lineTo(lx + 34, ly);
   ctx.closePath(); ctx.clip();
   ctx.fillStyle = '#c24b3f';
-  const stripes = has('stripes') ? [0.16, 0.52] : [0.14, 0.44, 0.74];
+  const stripes = has('stripes') ? [0.14, 0.44] : [0.14, 0.44, 0.74];
   for (const t of stripes) ctx.fillRect(lx - 36, ly - 196 * t - 26, 72, 30);
   ctx.fillStyle = 'rgba(60,40,80,0.18)';
   ctx.fillRect(lx + 8, ly - 196, 28, 196);
@@ -1011,7 +1011,7 @@ export const LEVELS = [
       { id: 'stripes', x: 648, y: 272, r: 46, label: 'a red stripe is missing from the tower' },
       { id: 'sail', x: 530, y: 468, r: 46, label: 'the sail changed colour' },
       { id: 'window', x: 80, y: 390, r: 40, label: 'a cottage window went dark' },
-      { id: 'birds', x: 486, y: 118, r: 52, label: 'two birds have flown away' },
+      { id: 'birds', x: 486, y: 118, r: 52, spots: [[300, 158]], label: 'two birds have flown away' },
       { id: 'cat', x: 252, y: 492, r: 42, label: 'the pier cat is gone' },
     ],
   },
@@ -1033,10 +1033,10 @@ export const LEVELS = [
     paint: paintMarket,
     diffs: [
       { id: 'tower', x: 393, y: 178, r: 42, label: 'the tower clock shows another hour' },
-      { id: 'awning', x: 152, y: 346, r: 52, label: 'the bakery awning turned green' },
+      { id: 'awning', x: 152, y: 346, r: 52, spots: [[52, 346]], label: 'the bakery awning turned green' },
       { id: 'sign', x: 102, y: 348, r: 40, label: 'the pretzel sign became a star' },
-      { id: 'shutters', x: 486, y: 272, r: 46, label: 'the shutters changed colour' },
-      { id: 'tulips', x: 545, y: 462, r: 52, label: 'the tulips changed colour' },
+      { id: 'shutters', x: 475, y: 282, r: 46, spots: [[546, 282], [590, 282]], label: 'the shutters changed colour' },
+      { id: 'tulips', x: 545, y: 462, r: 52, spots: [[608, 462], [488, 462]], label: 'the tulips changed colour' },
       { id: 'balloon', x: 700, y: 272, r: 42, label: 'a balloon is missing' },
       { id: 'pigeon', x: 210, y: 552, r: 40, label: 'a pigeon has wandered off' },
     ],
@@ -1076,7 +1076,7 @@ export const LEVELS = [
       { id: 'cabinc', x: 251, y: 450, r: 44, label: 'a ferris cabin changed colour' },
       { id: 'cabin', x: 140, y: 176, r: 46, label: 'a ferris cabin is missing' },
       { id: 'horse', x: 566, y: 386, r: 54, label: 'a carousel horse changed colour' },
-      { id: 'lights', x: 215, y: 212, r: 56, label: 'a stretch of string lights turned blue' },
+      { id: 'lights', x: 215, y: 212, r: 56, spots: [[262, 198], [172, 218]], label: 'a stretch of string lights turned blue' },
       { id: 'bunting', x: 560, y: 482, r: 52, label: 'three bunting flags are missing' },
       { id: 'lantern', x: 700, y: 506, r: 40, label: 'a boat lantern is dark' },
     ],

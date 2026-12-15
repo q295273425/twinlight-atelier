@@ -75,6 +75,7 @@ function startLevel(index, keepScore = true) {
   game.levelIndex = index;
   game.found = new Set();
   game.streak = 0;
+  game.bestStreak = 0;
   game.mistakes = 0;
   game.hintsLeft = level().hints;
   game.hintsUsed = 0;
@@ -144,10 +145,15 @@ function clickScene(panelIndex, mx, my) {
   const sy = ((my - panel.y) / panel.h) * 600;
   let bestDiff = null, bestDist = Infinity;
   for (const d of level().diffs) {
-    if (game.found.has(d.id)) continue;
-    const dist = Math.hypot(sx - d.x, sy - d.y);
-    if (dist <= d.r && dist < bestDist) { bestDiff = d; bestDist = dist; }
+    // A difference may change several places (two birds, four shutters);
+    // every changed place is a valid click target via d.spots.
+    const targets = [[d.x, d.y], ...(d.spots || [])];
+    for (const [tx, ty] of targets) {
+      const dist = Math.hypot(sx - tx, sy - ty);
+      if (dist <= d.r && dist < bestDist) { bestDiff = d; bestDist = dist; }
+    }
   }
+  if (bestDiff && game.found.has(bestDiff.id)) return; // already ringed: no penalty
   if (bestDiff) {
     game.found.add(bestDiff.id);
     game.streak += 1;
@@ -508,10 +514,8 @@ function drawEnd(now, kind) {
     hidden.slice(0, 4).forEach((d, i) => {
       text(ctx, '·  ' + d.label, 640, y + 152 + i * 30, 17.5, '#c9bde0', 'center', 600);
     });
-    button('retry', 470, y + 292, 340, 52, 'Try this picture again', { primary: true, size: 19 });
-    button('map', 510, y + 356 - 28, 260, 0, '');
-    buttons.pop();
-    button('map2', 540, y + h - 8, 200, 40, 'Gallery map');
+    button('retry', 470, y + 276, 340, 50, 'Try this picture again', { primary: true, size: 19 });
+    button('map2', 540, y + 336, 200, 38, 'Gallery map');
   } else {
     text(ctx, kind === 'finale' ? 'The gallery is complete!' : 'Picture complete', 640, y + 58, 38, '#ffd98a');
     starRow(640, y + 116, game.earnedStars || 1, 26);
@@ -523,8 +527,8 @@ function drawEnd(now, kind) {
       text(ctx, 'Total stars: ' + totalStars + ' of ' + LEVELS.length * 3 + ' — replay any picture to gild it.', 640, y + 268, 17, '#a99cc9', 'center', 600);
       button('map2', 470, y + 292, 340, 52, 'Back to the gallery', { primary: true, size: 19 });
     } else {
-      button('next', 470, y + 282, 340, 52, 'Next picture: ' + LEVELS[game.levelIndex + 1].name, { primary: true, size: 18 });
-      button('map2', 540, y + h - 8, 200, 40, 'Gallery map');
+      button('next', 470, y + 278, 340, 50, 'Next picture: ' + LEVELS[game.levelIndex + 1].name, { primary: true, size: 18 });
+      button('map2', 540, y + 340, 200, 38, 'Gallery map');
     }
   }
 }
@@ -584,6 +588,8 @@ canvas.addEventListener('pointerdown', (event) => {
 });
 
 function press(id) {
+  if ((game.screen === 'complete' || game.screen === 'failed' || game.screen === 'finale')
+      && !['next', 'retry', 'map2'].includes(id)) return;
   if (id === 'play') { game.screen = 'map'; sfx.pageTurn(); }
   else if (id === 'title') game.screen = 'title';
   else if (id === 'map' || id === 'map2') { game.screen = 'map'; sfx.pageTurn(); }
