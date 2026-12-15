@@ -259,8 +259,11 @@ function drawMarkers(now) {
       ctx.strokeStyle = 'rgba(122,74,28,0.9)';
       ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.arc(cx, cy, rr + 3.4, 0, Math.PI * 2); ctx.stroke();
-      // little star on the ring
+      // little star badge on the ring, dark-backed so it reads at a glance
       const sx = cx + rr * 0.72, sy = cy - rr * 0.72;
+      ctx.fillStyle = '#33243e';
+      ctx.beginPath(); ctx.arc(sx, sy, 11.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ffd98a'; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = '#ffd98a';
       ctx.beginPath();
       for (let i = 0; i < 10; i++) {
@@ -365,6 +368,8 @@ function drawPlay(now) {
     if (i < game.found.size) {
       ctx.fillStyle = '#ffd98a'; ctx.fill();
       ctx.strokeStyle = '#7a4a1c'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.strokeStyle = '#5d3a14'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(cx - 4.4, 74); ctx.lineTo(cx - 1.2, 77.6); ctx.lineTo(cx + 4.8, 69.8); ctx.stroke();
     } else {
       ctx.strokeStyle = 'rgba(246,234,210,0.75)'; ctx.lineWidth = 2.2; ctx.stroke();
     }

@@ -58,6 +58,63 @@ function gear(ctx, x, y, r, teeth, color, rot = 0) {
   ctx.beginPath(); ctx.arc(x, y, r * 0.15, 0, Math.PI * 2); ctx.fill();
 }
 
+
+/* Evening polish: identical foreground detail painted into both twins,
+   kept clear of every difference so fairness is unchanged. */
+function coveDetail(ctx) {
+  // distant third sailboat + foam around the pier posts
+  boat(ctx, 452, 452, 0.3, '#3c3355', 'rgba(246,234,210,0.85)');
+  ctx.strokeStyle = 'rgba(255,240,215,0.55)'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+  for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(140 + i * 56, 554, 15, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
+  // shore fence + grass tufts + foreground rocks
+  ctx.fillStyle = '#3a2c42';
+  for (let x = 44; x <= 392; x += 29) ctx.fillRect(x, 458, 4, 20);
+  ctx.fillRect(40, 464, 360, 3.4);
+  ctx.strokeStyle = '#7d8a5a'; ctx.lineWidth = 2.4;
+  const r = rng(913);
+  for (let i = 0; i < 42; i++) { const x = 18 + r() * 764, y = 566 + r() * 28; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 3, y - 13, x + 8 + r() * 6, y - 17); ctx.stroke(); }
+  blob(ctx, 36, 596, 96, 34, '#2e2748', 0.18, 921);
+  blob(ctx, 772, 598, 110, 38, '#2e2748', 0.18, 923);
+  blob(ctx, 52, 584, 52, 20, '#463a63', 0.2, 927);
+}
+function workshopDetail(ctx) {
+  // potted plant, stacked books, hanging keys, rug pattern
+  ctx.fillStyle = '#8e4a3d'; ctx.beginPath(); ctx.moveTo(38, 512); ctx.lineTo(86, 512); ctx.lineTo(78, 552); ctx.lineTo(46, 552); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#4e8a4a'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  for (const [dx, dy] of [[-22,-44],[-8,-58],[6,-62],[20,-48],[0,-40]]) { ctx.beginPath(); ctx.moveTo(62, 512); ctx.quadraticCurveTo(62 + dx * 0.5, 512 + dy * 0.6, 62 + dx, 512 + dy); ctx.stroke(); }
+  const cols = ['#3f8a8a', '#c24b3f', '#e8c877', '#5d4a7d'];
+  cols.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(716 - i * 3, 528 - i * 17, 58, 15); ctx.fillStyle = 'rgba(246,234,210,0.8)'; ctx.fillRect(722 - i * 3, 532 - i * 17, 40, 3); });
+  ctx.strokeStyle = '#c9a35c'; ctx.lineWidth = 3;
+  for (const x of [486, 516]) { ctx.beginPath(); ctx.arc(x, 150, 9, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, 159); ctx.lineTo(x, 190); ctx.moveTo(x, 182); ctx.lineTo(x + 11, 182); ctx.moveTo(x, 190); ctx.lineTo(x + 9, 190); ctx.stroke(); }
+  ctx.fillStyle = 'rgba(246,234,210,0.5)';
+  for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.arc(232 + i * 26, 540 + (i % 2) * 9 - 4, 2.6, 0, Math.PI * 2); ctx.fill(); }
+}
+function stationDetail(ctx) {
+  // catenary wires, puddle reflections, crates and a poster board
+  ctx.strokeStyle = 'rgba(200,210,240,0.4)'; ctx.lineWidth = 2;
+  for (const y of [238, 254]) { ctx.beginPath(); ctx.moveTo(0, y + 14); ctx.quadraticCurveTo(400, y - 16, 800, y + 8); ctx.stroke(); }
+  ctx.fillStyle = 'rgba(255,217,138,0.28)';
+  for (const x of [96, 296, 496, 696]) { ctx.beginPath(); ctx.ellipse(x, 566, 34, 6, 0, 0, Math.PI * 2); ctx.fill(); }
+  ctx.fillStyle = '#6e4a34'; ctx.fillRect(724, 496, 54, 40); ctx.fillRect(734, 462, 42, 34);
+  ctx.strokeStyle = '#3a2c22'; ctx.lineWidth = 2.4; ctx.strokeRect(724, 496, 54, 40); ctx.strokeRect(734, 462, 42, 34);
+  ctx.beginPath(); ctx.moveTo(724, 496); ctx.lineTo(778, 536); ctx.moveTo(778, 496); ctx.lineTo(724, 536); ctx.stroke();
+  ctx.fillStyle = '#33243e'; ctx.fillRect(22, 330, 8, 210);
+  glow(ctx, 26, 322, 34, 'rgba(255,217,138,0.8)', 0.7);
+  ctx.fillStyle = '#ffe9ad'; ctx.beginPath(); ctx.arc(26, 322, 8, 0, Math.PI * 2); ctx.fill();
+}
+function festivalDetail(ctx) {
+  // coloured light reflections shimmering on the harbour water
+  const cols = ['rgba(232,106,146,0.55)','rgba(244,201,93,0.55)','rgba(127,208,201,0.55)','rgba(154,184,242,0.55)'];
+  const r = rng(733);
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 64; i++) {
+    const x = 30 + r() * 740, y = 512 + r() * 76, w = 10 + r() * 26;
+    ctx.strokeStyle = cols[i % 4]; ctx.lineWidth = 2.6; ctx.globalAlpha = 0.35 + r() * 0.5;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
 /* ------------------------------------------------------------------ */
 /* 1 — Lighthouse Cove at dusk                                         */
 /* ------------------------------------------------------------------ */
@@ -153,6 +210,7 @@ function paintCove(ctx, alt) {
   // birds (difference: two have flown away)
   bird(ctx, 352, 128, 1.05); bird(ctx, 402, 104, 0.85); bird(ctx, 448, 136, 0.95);
   if (!has('birds')) { bird(ctx, 496, 112, 0.75); bird(ctx, 300, 158, 0.7); }
+  coveDetail(ctx);
   grain(ctx, 101);
 }
 
@@ -291,6 +349,7 @@ function paintWorkshop(ctx, alt) {
   blob(ctx, 400, 540, 150, 21, '#7d3b4a', 0.06, 37);
   cat(ctx, 660, 522, 1.05, '#c98a4a');
   void r;
+  workshopDetail(ctx);
   grain(ctx, 103);
 }
 
@@ -828,6 +887,7 @@ function paintStation(ctx, alt) {
   lamp(ctx, 52, 548, 1.0, true);
   lamp(ctx, 560, 548, 1.0, !has('lamp'));
   lamp(ctx, 744, 548, 1.0, true);
+  stationDetail(ctx);
   grain(ctx, 113);
 }
 
@@ -998,6 +1058,7 @@ function paintFestival(ctx, alt) {
     ctx.moveTo(x - 13, y); ctx.lineTo(x + 13, y); ctx.lineTo(x, y + 26);
     ctx.closePath(); ctx.fill();
   }
+  festivalDetail(ctx);
   grain(ctx, 127);
 }
 
