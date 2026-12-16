@@ -76,6 +76,30 @@ function coveDetail(ctx) {
   blob(ctx, 36, 596, 96, 34, '#2e2748', 0.18, 921);
   blob(ctx, 772, 598, 110, 38, '#2e2748', 0.18, 923);
   blob(ctx, 52, 584, 52, 20, '#463a63', 0.2, 927);
+  // final polish: sun-path and lighthouse reflections shimmering on the
+  // water, kept clear of the sail, the pier cat and the cottage window
+  const rr = rng(941);
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 26; i++) {
+    const y = 498 + rr() * 88, w = 14 + rr() * 34;
+    ctx.strokeStyle = 'rgba(255,190,110,0.75)'; ctx.lineWidth = 2.4;
+    ctx.globalAlpha = 0.18 + rr() * 0.4;
+    ctx.beginPath(); ctx.moveTo(168 - w / 2 + (rr() - 0.5) * 36, y); ctx.lineTo(168 + w / 2 + (rr() - 0.5) * 36, y); ctx.stroke();
+  }
+  for (let i = 0; i < 20; i++) {
+    const y = 500 + rr() * 86, w = 10 + rr() * 26;
+    ctx.strokeStyle = i % 3 === 0 ? 'rgba(232,106,90,0.8)' : 'rgba(246,234,210,0.8)';
+    ctx.lineWidth = 2.2; ctx.globalAlpha = 0.16 + rr() * 0.38;
+    ctx.beginPath(); ctx.moveTo(648 - w / 2 + (rr() - 0.5) * 30, y); ctx.lineTo(648 + w / 2 + (rr() - 0.5) * 30, y); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  // harbour lanterns on the shore path, identical in both twins
+  for (const x of [452, 596]) {
+    ctx.fillStyle = '#33243e'; ctx.fillRect(x - 2, 438, 4, 34);
+    glow(ctx, x, 432, 30, 'rgba(255,217,138,0.85)', 0.75);
+    ctx.fillStyle = '#ffe9ad'; ctx.beginPath(); ctx.arc(x, 432, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#33243e'; ctx.lineWidth = 2; ctx.stroke();
+  }
 }
 function workshopDetail(ctx) {
   // potted plant, stacked books, hanging keys, rug pattern
@@ -88,6 +112,19 @@ function workshopDetail(ctx) {
   for (const x of [486, 516]) { ctx.beginPath(); ctx.arc(x, 150, 9, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, 159); ctx.lineTo(x, 190); ctx.moveTo(x, 182); ctx.lineTo(x + 11, 182); ctx.moveTo(x, 190); ctx.lineTo(x + 9, 190); ctx.stroke(); }
   ctx.fillStyle = 'rgba(246,234,210,0.5)';
   for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.arc(232 + i * 26, 540 + (i % 2) * 9 - 4, 2.6, 0, Math.PI * 2); ctx.fill(); }
+  // final polish: a hanging pendant lamp, wainscot rail and rug fringe,
+  // all identical and clear of the gears, keys and moon window
+  ctx.strokeStyle = '#2e2140'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(400, 0); ctx.lineTo(400, 46); ctx.stroke();
+  glow(ctx, 400, 78, 92, 'rgba(255,217,138,0.8)', 0.55);
+  ctx.fillStyle = '#3f8a8a';
+  ctx.beginPath(); ctx.moveTo(368, 78); ctx.quadraticCurveTo(400, 38, 432, 78); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#ffe9ad'; ctx.beginPath(); ctx.arc(400, 82, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(46,33,64,0.85)'; ctx.fillRect(0, 452, 800, 7);
+  ctx.fillStyle = 'rgba(246,234,210,0.16)'; ctx.fillRect(0, 452, 800, 2);
+  ctx.strokeStyle = 'rgba(246,234,210,0.55)'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+  for (let x = 196; x <= 604; x += 17) { ctx.beginPath(); ctx.moveTo(x, 562); ctx.lineTo(x - 4, 576); ctx.stroke(); }
 }
 function stationDetail(ctx) {
   // catenary wires, puddle reflections, crates and a poster board
@@ -101,6 +138,21 @@ function stationDetail(ctx) {
   ctx.fillStyle = '#33243e'; ctx.fillRect(22, 330, 8, 210);
   glow(ctx, 26, 322, 34, 'rgba(255,217,138,0.8)', 0.7);
   ctx.fillStyle = '#ffe9ad'; ctx.beginPath(); ctx.arc(26, 322, 8, 0, Math.PI * 2); ctx.fill();
+  // final polish: wet-platform reflections of the carriage windows and a
+  // painted platform edge, identical and clear of suitcase, cat and lamp
+  ctx.fillStyle = 'rgba(246,234,210,0.75)'; ctx.fillRect(0, 542, 800, 5);
+  ctx.fillStyle = 'rgba(232,163,92,0.85)'; ctx.fillRect(0, 549, 800, 4);
+  const rr = rng(1103);
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 34; i++) {
+    const x = 404 + rr() * 372, y = 558 + rr() * 34, w = 12 + rr() * 30;
+    ctx.strokeStyle = i % 4 === 0 ? 'rgba(178,84,66,0.8)' : 'rgba(255,217,138,0.85)';
+    ctx.lineWidth = 2.4; ctx.globalAlpha = 0.14 + rr() * 0.34;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = 'rgba(200,210,240,0.22)'; ctx.lineWidth = 2;
+  for (let x = 64; x < 800; x += 92) { ctx.beginPath(); ctx.moveTo(x, 556); ctx.lineTo(x - 18, 600); ctx.stroke(); }
 }
 function festivalDetail(ctx) {
   // coloured light reflections shimmering on the harbour water
@@ -113,6 +165,21 @@ function festivalDetail(ctx) {
     ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.stroke();
   }
   ctx.globalAlpha = 1;
+  // final polish: moon-path on the water and foreground dock posts with
+  // rope, identical and clear of the bunting and the boat lantern
+  const rr = rng(1217);
+  for (let i = 0; i < 22; i++) {
+    const y = 508 + rr() * 82, w = 12 + rr() * 30;
+    ctx.strokeStyle = 'rgba(246,234,210,0.85)'; ctx.lineWidth = 2.4;
+    ctx.globalAlpha = 0.16 + rr() * 0.36;
+    ctx.beginPath(); ctx.moveTo(112 - w / 2 + (rr() - 0.5) * 34, y); ctx.lineTo(112 + w / 2 + (rr() - 0.5) * 34, y); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = '#241a33';
+  for (const x of [36, 764]) { ctx.fillRect(x - 7, 536, 14, 64); ctx.beginPath(); ctx.arc(x, 536, 9, 0, Math.PI * 2); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(201,163,92,0.8)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(36, 548); ctx.quadraticCurveTo(150, 578, 268, 560); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(764, 548); ctx.quadraticCurveTo(668, 576, 576, 562); ctx.stroke();
 }
 
 /* ------------------------------------------------------------------ */

@@ -24,6 +24,12 @@ runs out.
 - **A magnifying lens** for the small print, a gallery map with unlocks and
   stars, and a music-box synth (glass chimes that climb the scale with your
   streak) — all WebAudio, no audio files.
+- **Gallery presentation:** each picture hangs in a gilt frame with corner
+  ornaments and its own subtitle ("Dusk over Gullwater Bay", "Platform two,
+  eleven fifty-eight"…); the paintings carry identical foreground life in
+  both twins — sun-path and lighthouse reflections, a workshop pendant lamp,
+  wet-platform carriage reflections, a moon-path on the festival harbour —
+  so the only disagreements are the deliberate ones.
 - **Controls:** mouse click on either picture; `H` hint, `L` lens, `R`
   restart, `M` mute, `Esc` gallery. Progress, stars and best score persist
   locally.

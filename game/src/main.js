@@ -236,6 +236,18 @@ function framePanel(panel, image, label) {
   ctx.strokeStyle = 'rgba(43,32,48,0.65)';
   ctx.lineWidth = 2;
   ctx.strokeRect(panel.x, panel.y, panel.w, panel.h);
+  // gilt corner ornaments on the frame, like a gallery painting
+  ctx.fillStyle = '#ffe9ad';
+  for (const [cx, cy] of [[panel.x - 8, panel.y - 8], [panel.x + panel.w + 8, panel.y - 8],
+                          [panel.x - 8, panel.y + panel.h + 8], [panel.x + panel.w + 8, panel.y + panel.h + 8]]) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 9); ctx.lineTo(cx + 9, cy); ctx.lineTo(cx, cy + 9); ctx.lineTo(cx - 9, cy);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#7a4a1c'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = '#b5542d';
+    ctx.beginPath(); ctx.arc(cx, cy, 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffe9ad';
+  }
   // brass plaque
   const labelW = ctx.measureText(label).width;
   void labelW;
@@ -353,6 +365,7 @@ function drawPlay(now) {
   // header
   text(ctx, 'TWINLIGHT ATELIER · PICTURE ' + (game.levelIndex + 1) + ' OF ' + LEVELS.length, 40, 32, 16.5, '#ffd98a', 'left', 700, 'Verdana, sans-serif');
   text(ctx, level().name, 40, 66, 27, '#fff6e2', 'left');
+  text(ctx, level().sub, 41, 92, 15.5, '#c9bde0', 'left', 600, 'Georgia, serif');
   // remaining counter, centre stage
   const left = remaining();
   ctx.fillStyle = 'rgba(29,21,51,0.72)';
